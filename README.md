@@ -2,6 +2,8 @@
 
 A personal portfolio website: a dark, animated site that shows my AI engineering projects. It is built from my Figma Make design ("Build Animated Robotics Portfolio") and served by a small FastAPI app.
 
+**Live site: https://rojas-ai-portfolio-08nj.onrender.com**
+
 ## What's on the page
 
 - **Hero:** greyscale portrait with an animated scanline, rotating orbit rings, a "Hi! Good to see you." bubble and staggered text reveals. A cursor ring follows the mouse and the portrait drifts slightly with it.
