@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ROJAS A // Autonomous Multi-Agent AI & Robotics Engineering Portfolio{% endblock %}</title>
+    <meta name="description" content="Portfolio of Rojas A (Rojas Antino), Autonomous Systems & AI Engineer. Featuring Multi-Agent Customer Operations, Financial Document RAG, Banking Document Classification, Explainable AI, and End-to-End MLOps pipelines.">
+    <meta name="keywords" content="Rojas A, Rojas Antino, ShopPilot, financial-document-rag, bank_document_classifier, explainable_ai, end2end-ml, multi-agent AI, robotics, kinematics, FastAPI, Python">
+    <meta name="author" content="Rojas A">
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:title" content="ROJAS A // Autonomous Systems & Robotics AI Portfolio">
+    <meta property="og:description" content="100% Animated Black & Gray Robotics AI Portfolio. Multi-Agent Systems, RAG, Vision NLP, Explainable AI, and Real-Time Kinematics.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/static/images/rojas_portrait.jpg">
+
+    <!-- Fonts: Orbitron, Space Grotesk, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Orbitron:wght@400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Core Stylesheets: Monochrome Black & Gray Visual System -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/terminal.css">
+</head>
+<body class="cyber-theme">
+    <!-- Atmospheric Ambient Layers: Monochrome Matrix Grid, Scanlines, Grain -->
+    <div class="cyber-grid-background" aria-hidden="true"></div>
+    <div class="cyber-scanline" aria-hidden="true"></div>
+    <div class="cyber-vignette" aria-hidden="true"></div>
+
+    <!-- Top Futuristic Telemetry HUD Bar -->
+    <header class="cyber-header" id="cyber-header">
+        <div class="header-inner container">
+            <!-- Brand Logo with Stylized RA Monogram -->
+            <a href="/" class="brand-logo" id="nav-brand" aria-label="Rojas A Portfolio Home">
+                <div class="ra-logo-badge" title="Rojas A // Cybernetic Monogram">
+                    <svg class="ra-logo-svg" viewBox="0 0 100 100" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer rotating polygon reticle -->
+                        <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" class="ra-shield-poly" />
+                        <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 6" class="ra-shield-circle" />
+                        <!-- Stylized RA Monogram Glyphs -->
+                        <path d="M26 68 V32 H42 C48 32 52 35 52 40 C52 44 49 47 43 48 L53 68 M26 48 H41" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M62 68 L73 32 L84 68 M66 57 H80" stroke="#c0c4cc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="brand-text-col">
+                    <span class="brand-text">ROJAS<span class="brand-highlight">_AI</span></span>
+                    <span class="brand-sub">AUTONOMOUS SYSTEMS</span>
+                </div>
+                <span class="status-indicator-dot" title="Multi-Agent System Online"></span>
+            </a>
+
+            <!-- System Telemetry Ticker -->
+            <div class="header-telemetry" id="header-telemetry" aria-live="polite">
+                <div class="telemetry-item">
+                    <span class="telemetry-label">RUNTIME:</span>
+                    <span class="telemetry-value highlight-silver" id="telemetry-ros">MULTI-AGENT // ONLINE</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">STACK:</span>
+                    <span class="telemetry-value" id="telemetry-loop">PYTHON & ROS2</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">LATENCY:</span>
+                    <span class="telemetry-value highlight-white" id="telemetry-ping">12 ms</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">REPOS:</span>
+                    <span class="telemetry-value highlight-silver" id="telemetry-repos">5 PUBLIC</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="cyber-nav" id="cyber-nav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active" data-nav="hero"><span class="nav-num">01.</span> HERO</a></li>
+                    <li><a href="#projects" class="nav-link" data-nav="projects"><span class="nav-num">02.</span> SELECTED SYSTEMS</a></li>
+                    <li><a href="#about" class="nav-link" data-nav="about"><span class="nav-num">03.</span> PRINCIPLES</a></li>
+                    <li><a href="#lab" class="nav-link" data-nav="lab"><span class="nav-num">04.</span> KINEMATICS LAB</a></li>
+                    <li><a href="#skills" class="nav-link" data-nav="skills"><span class="nav-num">05.</span> SKILLS</a></li>
+                    <li><a href="#contact" class="nav-link" data-nav="contact"><span class="nav-num">06.</span> TRANSMIT</a></li>
+                </ul>
+            </nav>
+
+            <!-- Quick Action Buttons -->
+            <div class="header-actions">
+                <!-- Widescreen Expand Toggle (Satisfies 'expand my screen do it clearly') -->
+                <button type="button" class="cyber-button-sm screen-expand-btn" id="screen-expand-btn" aria-label="Expand Screen to Ultra-Widescreen Landscape" title="Toggle Expansive Landscape Layout">
+                    <span class="btn-icon">⛶</span>
+                    <span class="btn-text" id="screen-expand-text">EXPAND SCREEN</span>
+                </button>
+
+                <!-- Audio SFX Toggle -->
+                <button type="button" class="cyber-button-sm audio-toggle-btn" id="audio-toggle-btn" aria-label="Toggle Sci-Fi Audio FX" title="Toggle Sci-Fi Audio Sound Effects">
+                    <span class="btn-icon" id="audio-icon">🔊</span>
+                    <span class="btn-text" id="audio-text">SFX: ON</span>
+                </button>
+
+                <!-- Social Quick Links in Header -->
+                <a href="https://github.com/rojasantino" target="_blank" rel="noopener" class="header-social-icon" title="Rojas GitHub Profile" aria-label="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/rojas-a-a33bb5259" target="_blank" rel="noopener" class="header-social-icon" title="Rojas LinkedIn Profile" aria-label="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+
+                <!-- Primary 'Let's talk' CTA (Opens user's email client directly) -->
+                <a href="mailto:{{ bio.email }}" class="cyber-button-sm cta-header-btn" id="header-lets-talk-btn" title="Send email to rojasantino7@gmail.com">
+                    <span>LET'S TALK ↗</span>
+                </a>
+
+                <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Open Navigation Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Futuristic Cyber Footer with Direct Contact Links -->
+    <footer class="cyber-footer">
+        <div class="footer-top-line"></div>
+        <div class="container footer-content">
+            <div class="footer-col-main">
+                <div class="footer-logo">
+                    <div class="ra-logo-badge ra-logo-badge-sm">
+                        <svg viewBox="0 0 100 100" width="28" height="28" fill="none">
+                            <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" stroke="rgba(255,255,255,0.7)" stroke-width="3" />
+                            <path d="M28 66 V34 H44 C50 34 54 37 54 42 C54 46 51 49 45 50 L55 66 M28 50 H43" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                            <path d="M62 66 L73 34 L84 66 M66 56 H80" stroke="#c0c4cc" stroke-width="4" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span>ROJAS A // AUTONOMOUS AI & ROBOTICS</span>
+                </div>
+                <p class="footer-desc">
+                    Architecting deterministic multi-agent systems, financial document RAG, deep document classification, 
+                    explainable machine learning, and production MLOps pipelines.
+                </p>
+                <div class="footer-status-pill">
+                    <span class="pulse-dot"></span> DIRECT CHANNEL: <a href="mailto:{{ bio.email }}" class="footer-mail-link">{{ bio.email }}</a>
+                </div>
+                <div class="footer-cta-row">
+                    <a href="mailto:{{ bio.email }}" class="cyber-btn cyber-btn-primary" id="footer-lets-talk-btn">
+                        <span class="btn-text">LET'S TALK [{{ bio.email }}]</span>
+                        <span class="btn-arrow">✉</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">// SYSTEM REPOSITORIES</h4>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/rojasantino/ShopPilot-Multi-Agent-AI-Customer-Operations-Platform.git" target="_blank" rel="noopener">ShopPilot Multi-Agent AI ↗</a></li>
+                    <li><a href="https://github.com/rojasantino/financial-document-rag.git" target="_blank" rel="noopener">Financial Document RAG ↗</a></li>
+                    <li><a href="https://github.com/rojasantino/bank_document_classifier.git" target="_blank" rel="noopener">Bank Document Classifier ↗</a></li>
+                    <li><a href="https://github.com/rojasantino/explainable_ai.git" target="_blank" rel="noopener">Explainable AI (XAI) ↗</a></li>
+                    <li><a href="https://github.com/rojasantino/end2end-ml.git" target="_blank" rel="noopener">End-to-End MLOps ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">// INTERACTIVE LAB & API</h4>
+                <ul class="footer-links">
+                    <li><a href="#lab">Interactive 3-DOF Kinematics Lab</a></li>
+                    <li><a href="/docs" target="_blank" rel="noopener">FastAPI Swagger Docs</a></li>
+                    <li><a href="/api/status" target="_blank">GET /api/status Telemetry</a></li>
+                    <li><a href="/api/projects" target="_blank">GET /api/projects Registry</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">// TRANSMISSION CHANNELS</h4>
+                <div class="social-links">
+                    <a href="https://github.com/rojasantino" target="_blank" rel="noopener" class="social-chip" title="Rojas GitHub Repositories">
+                        <span class="chip-icon">GH</span> github.com/rojasantino
+                    </a>
+                    <a href="https://www.linkedin.com/in/rojas-a-a33bb5259" target="_blank" rel="noopener" class="social-chip" title="Rojas LinkedIn Profile">
+                        <span class="chip-icon">IN</span> linkedin.com/in/rojas-a
+                    </a>
+                    <a href="mailto:{{ bio.email }}" class="social-chip" title="Direct Email Transmission">
+                        <span class="chip-icon">✉</span> {{ bio.email }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <div class="copyright">
+                    © {{ current_year }} ROJAS A (ROJAS ANTINO). ALL AUTONOMOUS SYSTEMS OPERATIONAL.
+                </div>
+                <div class="sec-telemetry">
+                    <span>CALLSIGN: {{ bio.callsign }}</span>
+                    <span>STATUS: {{ bio.status }}</span>
+                    <span>LATENCY: <span id="footer-latency">12ms</span></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Deep Telemetry Modal for Project Inspection -->
+    <div class="cyber-modal" id="project-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-header-meta">
+                    <span class="modal-badge" id="modal-category">MULTI-AGENT AI</span>
+                    <span class="modal-code" id="modal-code">SYSTEM_REGISTRY // 2024-25</span>
+                </div>
+                <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close Modal">✕</button>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- Dynamically injected via JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="cyber-button-sm" id="modal-close-action">CLOSE TELEMETRY</button>
+                <a href="#projects" class="cyber-button-primary-sm" id="modal-repo-action" target="_blank" rel="noopener">LAUNCH GITHUB REPOSITORY ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/robot_canvas.js"></script>
+    <script src="/static/js/lab_simulator.js"></script>
+    <script src="/static/js/terminal.js"></script>
+</body>
+</html>

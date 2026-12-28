@@ -1,0 +1,795 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ==========================================================================
+     SECTION 01: HERO SECTION WITH DUAL BLAST DOORS & ROJAS PORTRAIT HUD
+     Split-page 'door/crack' sequence: Initially open, closes on scroll,
+     revealing the Selected Systems layer beneath.
+     ========================================================================== -->
+<section class="section-hero-viewport" id="hero-viewport">
+    <!-- Pinned Master Stage Container -->
+    <div class="hero-stage-pinned" id="hero-stage">
+        
+        <!-- DUAL SPLIT BLAST DOORS (Left & Right Mechanical Shutters with Laser Crack Lines) -->
+        <div class="hero-blast-door hero-door-left" id="hero-door-left" aria-hidden="true">
+            <div class="door-inner-panel">
+                <div class="door-stripe-hazard"></div>
+                <div class="door-crack-lines crack-left">
+                    <svg class="crack-svg" viewBox="0 0 300 800" preserveAspectRatio="none">
+                        <path d="M295,0 L270,140 L295,220 L260,340 L290,460 L255,590 L295,680 L270,800" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none" class="crack-pulse-path"/>
+                        <path d="M270,140 L230,190 M260,340 L210,360 M255,590 L215,620" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <div class="door-hydraulic-mount">
+                    <div class="piston-rod"></div>
+                    <div class="hydraulic-label">PNEUMATIC // ACTUATOR L-01</div>
+                </div>
+                <div class="door-lock-brackets">
+                    <span class="lock-clamp"></span>
+                    <span class="lock-clamp"></span>
+                    <span class="lock-clamp"></span>
+                </div>
+                <div class="door-status-readout">
+                    <span class="door-reticle">◧</span>
+                    <span class="door-text">LEFT SHUTTER // STATUS: READY</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-blast-door hero-door-right" id="hero-door-right" aria-hidden="true">
+            <div class="door-inner-panel">
+                <div class="door-stripe-hazard"></div>
+                <div class="door-crack-lines crack-right">
+                    <svg class="crack-svg" viewBox="0 0 300 800" preserveAspectRatio="none">
+                        <path d="M5,0 L30,140 L5,220 L40,340 L10,460 L45,590 L5,680 L30,800" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none" class="crack-pulse-path"/>
+                        <path d="M30,140 L70,190 M40,340 L90,360 M45,590 L85,620" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <div class="door-hydraulic-mount">
+                    <div class="piston-rod"></div>
+                    <div class="hydraulic-label">PNEUMATIC // ACTUATOR R-02</div>
+                </div>
+                <div class="door-lock-brackets">
+                    <span class="lock-clamp"></span>
+                    <span class="lock-clamp"></span>
+                    <span class="lock-clamp"></span>
+                </div>
+                <div class="door-status-readout">
+                    <span class="door-reticle">◨</span>
+                    <span class="door-text">RIGHT SHUTTER // STATUS: READY</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO CONTENT CONTAINER (Between Blast Doors) -->
+        <div class="hero-content-stage container" id="hero-content-stage">
+            <div class="hero-grid-layout">
+                
+                <!-- Left: Identity, Callsign, Bio, and CTAs -->
+                <div class="hero-info-col">
+                    <div class="hero-callsign-bar">
+                        <span class="callsign-bracket">[</span>
+                        <span class="callsign-id">OPERATIVE: {{ bio.name }}</span>
+                        <span class="callsign-sep">//</span>
+                        <span class="callsign-status"><span class="pulse-dot"></span> {{ bio.status }}</span>
+                        <span class="callsign-bracket">]</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        AUTONOMOUS AI SYSTEMS & <span class="text-gradient-mono">ROBOTICS INTELLECT</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        {{ bio.summary }}
+                    </p>
+
+                    <!-- Stats Grid -->
+                    <div class="hero-stats-grid">
+                        {% for stat in bio.stats %}
+                        <div class="stat-card">
+                            <div class="stat-value text-gradient-mono">{{ stat.value }}</div>
+                            <div class="stat-label">{{ stat.label }}</div>
+                            <div class="stat-sub">{{ stat.sub }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Action Button Row -->
+                    <div class="hero-cta-group">
+                        <a href="mailto:{{ bio.email }}" class="cyber-btn cyber-btn-primary" id="btn-hero-talk">
+                            <span class="btn-glitch-effect"></span>
+                            <span class="btn-text">LET'S TALK [{{ bio.email }}]</span>
+                            <span class="btn-arrow">✉</span>
+                        </a>
+                        <a href="#projects" class="cyber-btn cyber-btn-outline" id="btn-hero-projects">
+                            <span class="btn-text">EXPLORE 5 SYSTEMS</span>
+                            <span class="btn-arrow">↓</span>
+                        </a>
+                        <a href="#lab" class="cyber-btn cyber-btn-ghost" id="btn-hero-lab">
+                            <span class="btn-text">KINEMATICS LAB</span>
+                            <span class="btn-arrow">⚡</span>
+                        </a>
+                    </div>
+
+                    <!-- Door Manual Simulation Bar & Telemetry -->
+                    <div class="hero-door-toolbar">
+                        <button type="button" class="door-toggle-btn" id="btn-toggle-doors" title="Trigger blast door close/open sequence">
+                            <span class="door-btn-icon">⚙</span>
+                            <span class="door-btn-text">SIMULATE BLAST DOORS [CLICK OR SCROLL]</span>
+                        </button>
+                        <div class="door-scroll-hint">
+                            <span class="hint-arrow">▼</span> SCROLL DOWN TO SEAL DOORS & REVEAL SYSTEMS
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: High-Tech Glass Portrait HUD with Rojas's Real Image & Robotic Greeting -->
+                <div class="hero-visual-col">
+                    <div class="portrait-hud-card" id="portrait-hud-card">
+                        
+                        <!-- Top HUD Telemetry Bar -->
+                        <div class="hud-top-bar">
+                            <div class="hud-tag">
+                                <span class="ra-monogram-tag">RA</span>
+                                <span>BIOMETRIC RECOGNITION // VERIFIED</span>
+                            </div>
+                            <div class="hud-coords" id="hero-coords">X: 512 | Y: 256</div>
+                        </div>
+
+                        <!-- Portrait Frame with Polymorphism & Glassmorphism -->
+                        <div class="portrait-image-wrapper" id="portrait-image-wrapper">
+                            
+                            <!-- Animated Robotic Speech Bubble: Say Hi & Smile! -->
+                            <div class="speech-bubble-robotic" id="hero-speech-bubble" aria-live="polite">
+                                <div class="bubble-beacon"></div>
+                                <div class="bubble-content">
+                                    <span class="bubble-icon">💬</span>
+                                    <span class="bubble-text">{{ bio.greeting }}</span>
+                                    <span class="bubble-sub">EXPRESSION: SMILE // ACTIVE 😊</span>
+                                </div>
+                            </div>
+
+                            <!-- User's Real Portrait Photo with Breathing Scale & 3D Tilt -->
+                            <img src="{{ bio.portrait }}" alt="Rojas A - Autonomous Systems & Robotics AI Engineer" class="rojas-portrait-img" id="rojas-portrait-img">
+                            
+                            <!-- Interactive Cybernetic HUD Overlays -->
+                            <div class="hud-mesh-overlay" aria-hidden="true">
+                                <div class="hud-reticle-corner hud-reticle-tl"></div>
+                                <div class="hud-reticle-corner hud-reticle-tr"></div>
+                                <div class="hud-reticle-corner hud-reticle-bl"></div>
+                                <div class="hud-reticle-corner hud-reticle-br"></div>
+                                
+                                <!-- Facial Recognition Landmark Box & Smile Reticle -->
+                                <div class="hud-face-reticle" id="hud-face-box">
+                                    <div class="face-box-corner tl"></div>
+                                    <div class="face-box-corner tr"></div>
+                                    <div class="face-box-corner bl"></div>
+                                    <div class="face-box-corner br"></div>
+                                    <span class="face-box-label">FACIAL_ID // ROJAS A</span>
+                                    <span class="face-box-confidence">MATCH: 100.0%</span>
+                                    <span class="face-box-status">EMOTION: CONFIDENT SMILE</span>
+                                </div>
+
+                                <!-- Horizontal Laser Scanline -->
+                                <div class="portrait-scan-beam"></div>
+                            </div>
+
+                            <!-- Interactive Robot Canvas Overlay (Tracks Cursor, Sparks Crackers on Click) -->
+                            <canvas id="robot-hero-canvas" class="hero-canvas-interactive" width="580" height="580" aria-label="Interactive Sensor Tracking Canvas"></canvas>
+
+                            <!-- Target Lock Tracker on Mouse Hover -->
+                            <div class="hud-target-tracker" id="hud-target-box">
+                                <span class="target-label">SENSOR_LOCK</span>
+                                <span class="target-dist">RANGE: 380mm</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom HUD Specs Readout -->
+                        <div class="hud-bottom-bar">
+                            <div class="hud-spec-pill">
+                                <span class="spec-label">MODEL:</span>
+                                <span class="spec-val highlight-white">ROJAS // ARCHITECT</span>
+                            </div>
+                            <div class="hud-spec-pill">
+                                <span class="spec-label">COGNITION:</span>
+                                <span class="spec-val highlight-silver">MULTI-AGENT AI</span>
+                            </div>
+                            <div class="hud-spec-pill">
+                                <span class="spec-label">SYNAPSE:</span>
+                                <span class="spec-val highlight-white">ACTIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 02: SELECTED SYSTEMS / 2024–25 (HEAVYWEIGHT PROJECT SLIDER)
+     Overlays the closing hero layer as the user scrolls.
+     Contains all 5 public Python repositories with 3D rotate, flip, and zoom.
+     ========================================================================== -->
+<section class="section-projects-layer" id="projects">
+    <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header">
+            <div class="section-tag-row">
+                <span class="section-tag">// 02. SELECTED SYSTEMS / 2024—25</span>
+                <span class="section-badge-verified">5 PRODUCTION REPOSITORIES</span>
+            </div>
+            <h2 class="section-title">HEAVYWEIGHT AI & <span class="text-gradient-mono">AUTONOMOUS SYSTEMS</span></h2>
+            <p class="section-desc">
+                Production-grade multi-agent operations, financial document RAG, deep vision classification, 
+                explainable AI (SHAP & LIME), and full-lifecycle MLOps pipelines.
+            </p>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="projects-filter-bar" id="projects-filter-bar">
+            <button type="button" class="filter-tab active" data-filter="all">ALL SYSTEMS [5]</button>
+            <button type="button" class="filter-tab" data-filter="multi-agent">MULTI-AGENT AI</button>
+            <button type="button" class="filter-tab" data-filter="rag">FINANCIAL RAG</button>
+            <button type="button" class="filter-tab" data-filter="document">DOCUMENT AI</button>
+            <button type="button" class="filter-tab" data-filter="xai">EXPLAINABLE AI</button>
+            <button type="button" class="filter-tab" data-filter="production">PRODUCTION MLOPS</button>
+        </div>
+
+        <!-- HEAVYWEIGHT 3D INTERACTIVE PROJECT CAROUSEL SLIDER -->
+        <div class="heavyweight-slider-container" id="systems-slider-wrapper">
+            
+            <!-- Slider Navigation Header Bar -->
+            <div class="slider-header-controls">
+                <div class="slider-counter">
+                    SYSTEM <span class="slider-current-num" id="slide-num-current">01</span> / <span class="slider-total-num">05</span>
+                </div>
+                <div class="slider-active-title" id="slider-active-title">
+                    ShopPilot // Multi-Agent AI Customer Operations Platform
+                </div>
+                <div class="slider-nav-btn-group">
+                    <button type="button" class="slider-btn prev-btn" id="slider-prev-btn" aria-label="Previous System Slide">
+                        <span class="arrow">‹</span> PREV SYSTEM
+                    </button>
+                    <button type="button" class="slider-btn next-btn" id="slider-next-btn" aria-label="Next System Slide">
+                        NEXT SYSTEM <span class="arrow">›</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide Track & 3D Interactive Cards Grid -->
+            <div class="projects-track-grid" id="projects-grid">
+                {% for project in projects %}
+                <article class="project-card flip-card" data-category="{{ project.category_badge|lower }}" data-slug="{{ project.slug }}" id="project-{{ project.id }}" style="--card-index: {{ loop.index0 }};">
+                    <div class="flip-card-inner" id="card-inner-{{ project.id }}">
+                        
+                        <!-- ================= FRONT OF CARD ================= -->
+                        <div class="flip-card-front">
+                            <!-- Visual Banner with Zoom & Hologram -->
+                            <div class="card-media-wrapper">
+                                <img src="{{ project.image }}" alt="{{ project.title }}" class="project-card-img" loading="lazy">
+                                <div class="card-media-overlay"></div>
+                                <span class="card-badge">{{ project.category_badge }}</span>
+                                <span class="card-status-badge">{{ project.status }}</span>
+                                <div class="card-lead-metric">{{ project.lead_metric }}</div>
+                                
+                                <!-- Card 3D Flip Quick Action Pill -->
+                                <button type="button" class="card-flip-toggle-btn" data-target="{{ project.id }}" title="Flip Card to Deep Architecture View">
+                                    <span>↻ FLIP SPEC</span>
+                                </button>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-meta-line">
+                                    <span class="card-repo-badge">PUBLIC</span>
+                                    <span class="card-lang-badge">PYTHON</span>
+                                    {% if project.license %}
+                                    <span class="card-license-badge">{{ project.license }}</span>
+                                    {% endif %}
+                                    <span class="card-update-time">{{ project.updated or 'Updated recently' }}</span>
+                                </div>
+
+                                <h3 class="card-title">{{ project.title }}</h3>
+                                <p class="card-summary">{{ project.summary }}</p>
+
+                                <!-- Key Technical Metrics Grid -->
+                                <div class="card-metrics-grid">
+                                    {% for m in project.metrics %}
+                                    <div class="card-metric-pill">
+                                        <span class="m-val">{{ m.val }}</span>
+                                        <span class="m-label">{{ m.label }}</span>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- Tech Stack Chips -->
+                                <div class="card-tech-tags">
+                                    {% for tech in project.tech_stack %}
+                                    <span class="tech-tag">{{ tech }}</span>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- Action Buttons: Launch Repo, Copy Clone, Inspect Telemetry -->
+                                <div class="card-actions-row">
+                                    <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="cyber-btn cyber-btn-primary card-action-btn" title="View Source on GitHub">
+                                        <span>LAUNCH GITHUB REPO ↗</span>
+                                    </a>
+                                    <button type="button" class="cyber-btn cyber-btn-outline copy-clone-btn" data-repo="{{ project.github_url }}" title="Copy git clone command">
+                                        <span class="btn-icon">📋</span>
+                                        <span class="btn-text">CLONE</span>
+                                    </button>
+                                    <button type="button" class="cyber-btn cyber-btn-ghost btn-inspect-telemetry" data-project-id="{{ project.id }}" title="Open Deep Telemetry Modal">
+                                        <span>SPECS ⚡</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ================= BACK OF CARD (3D FLIP ARCHITECTURE VIEW) ================= -->
+                        <div class="flip-card-back">
+                            <div class="card-back-header">
+                                <div class="back-title-col">
+                                    <span class="back-tag">// ARCHITECTURE & AUDIT LOG</span>
+                                    <h4 class="back-heading">{{ project.repo_name }}</h4>
+                                </div>
+                                <button type="button" class="card-flip-toggle-btn card-flip-back-btn" data-target="{{ project.id }}" title="Return to Overview">
+                                    <span>↻ FLIP OVERVIEW</span>
+                                </button>
+                            </div>
+
+                            <div class="card-back-body">
+                                <h5 class="highlights-title">CORE HIGHLIGHTS & ARCHITECTURAL PATTERNS:</h5>
+                                <ul class="back-highlights-list">
+                                    {% for hl in project.highlights %}
+                                    <li><span class="hl-reticle">▸</span> {{ hl }}</li>
+                                    {% endfor %}
+                                </ul>
+
+                                <div class="telemetry-terminal-preview">
+                                    <div class="telemetry-bar-title">LIVE TELEMETRY SNAPSHOT</div>
+                                    <pre class="telemetry-code">{{ project.telemetry_sample | tojson(indent=2) }}</pre>
+                                </div>
+                            </div>
+
+                            <div class="card-back-footer">
+                                <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="cyber-btn cyber-btn-primary full-width">
+                                    <span>EXPLORE FULL SOURCE ON GITHUB ↗</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+
+            <!-- Slide Dots Indicator -->
+            <div class="slider-dots-indicator" id="slider-dots-indicator">
+                {% for project in projects %}
+                <button type="button" class="slider-dot {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}" aria-label="Go to slide {{ loop.index }}"></button>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 03: OPERATING PRINCIPLE (Restored & Cleaned - No Capability Stack)
+     4 Interactive 3D Perspective Flip/Turn Cards
+     ========================================================================== -->
+<section class="section-about-layer" id="about">
+    <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header">
+            <div class="section-tag-row">
+                <span class="section-tag">// 03. ARCHITECTURAL OPERATING PRINCIPLE</span>
+                <span class="section-badge-route">CORE ENGINEERING ETHOS</span>
+            </div>
+            <h2 class="section-title">ENGINEERING ETHOS & <span class="text-gradient-mono">SYSTEM INTEGRITY</span></h2>
+            <p class="section-desc">
+                Architectural principles guiding the design of high-reliability multi-agent operations, 
+                explainable neural models, and zero-downtime production deployments.
+            </p>
+        </div>
+
+        <div class="principles-grid">
+            {% for phil in bio.philosophy %}
+            <div class="principle-card 3d-tilt-card" id="principle-card-{{ loop.index }}">
+                <div class="principle-card-inner">
+                    <div class="principle-header">
+                        <span class="principle-tag">{{ phil.tag }}</span>
+                        <span class="principle-bracket">⌖</span>
+                    </div>
+                    <h3 class="principle-title">{{ phil.title }}</h3>
+                    <p class="principle-desc">{{ phil.desc }}</p>
+                    <div class="principle-footer">
+                        <span class="principle-status">DETERMINISTIC // ENFORCED</span>
+                        <span class="principle-num">0{{ loop.index }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- System Architecture Hardware & Node Rack Grid -->
+        <div class="hardware-rack-section">
+            <h3 class="rack-section-title">// SYSTEM ARCHITECTURE NODES</h3>
+            <div class="hardware-rack-grid">
+                {% for hw in hardware_rig %}
+                <div class="hw-card">
+                    <div class="hw-header">
+                        <span class="hw-id">{{ hw.id }}</span>
+                        <span class="hw-model">{{ hw.model }}</span>
+                    </div>
+                    <div class="hw-name">{{ hw.name }}</div>
+                    <p class="hw-purpose">{{ hw.purpose }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Research & Publications Preview -->
+        <div class="publications-preview-card">
+            <div class="pub-card-header">
+                <h4 class="pub-title">// KEY RESEARCH & PEER-REVIEWED ARCHITECTURES</h4>
+                <span class="pub-badge">AUTONOMOUS SYSTEMS / APPLIED ML</span>
+            </div>
+            <ul class="pub-list">
+                {% for pub in publications %}
+                <li class="pub-item">
+                    <div class="pub-year">{{ pub.year }}</div>
+                    <div class="pub-details">
+                        <div class="pub-name">{{ pub.title }}</div>
+                        <div class="pub-meta">
+                            <span class="pub-venue">{{ pub.venue }}</span>
+                            <span class="pub-award highlight-silver">★ {{ pub.award }}</span>
+                        </div>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 04: REAL-TIME KINEMATICS LAB & FASTAPI INVERSE SOLVER
+     Interactive 3-DOF Robot Arm Kinematics Canvas
+     ========================================================================== -->
+<section class="section-lab-layer" id="lab">
+    <div class="container">
+        
+        <div class="section-header">
+            <div class="section-tag-row">
+                <span class="section-tag">// 04. VIRTUAL KINEMATICS BENCHMARK</span>
+                <span class="section-badge-live">LIVE ANALYTICAL SOLVER</span>
+            </div>
+            <h2 class="section-title">REAL-TIME <span class="text-gradient-mono">INVERSE KINEMATICS</span> & SENSORS</h2>
+            <p class="section-desc">
+                Drag the target end-effector in the interactive canvas below. The kinematic engine computes joint angles in real time, 
+                with direct verification via the FastAPI backend server.
+            </p>
+        </div>
+
+        <div class="lab-workspace-grid">
+            <!-- Left: Interactive Canvas Simulator -->
+            <div class="lab-canvas-container">
+                <div class="canvas-header-bar">
+                    <div class="sim-mode-group">
+                        <button type="button" class="sim-mode-btn active" id="mode-arm-btn">3-DOF PLANAR ARM</button>
+                        <button type="button" class="sim-mode-btn" id="mode-lidar-btn">360° LIDAR SCANNER</button>
+                    </div>
+                    <div class="sim-hud-status" id="sim-hud-status">
+                        <span class="pulse-dot"></span> SOLVER: ONLINE (60 FPS)
+                    </div>
+                </div>
+
+                <div class="interactive-canvas-frame">
+                    <canvas id="kinematics-canvas" width="680" height="480" aria-label="Interactive Inverse Kinematics Robot Arm Simulator"></canvas>
+                    
+                    <div class="canvas-drag-hint" id="canvas-drag-hint">
+                        <span>CLICK & DRAG END-EFFECTOR NODE (SILVER RETICLE)</span>
+                    </div>
+
+                    <div class="reach-alert-banner" id="reach-alert-banner">
+                        <span class="alert-icon">⚠️</span>
+                        <span class="alert-text">TARGET EXCEEDS WORKSPACE BOUNDARY (CLAMPED)</span>
+                    </div>
+                </div>
+
+                <div class="canvas-toolbar">
+                    <button type="button" class="toolbar-btn" id="btn-reset-arm" title="Reset Arm to Home Position">HOME POSE</button>
+                    <button type="button" class="toolbar-btn" id="btn-traj-circle" title="Execute Circular Motion Trajectory">TRAJECTORY DEMO</button>
+                    <button type="button" class="toolbar-btn" id="btn-toggle-grid" title="Toggle Coordinate Grid">GRID: ON</button>
+                    <div class="toolbar-stats">
+                        <span>WORKSPACE: R=550mm</span>
+                        <span>DOF: 3 ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Real-Time Joint Telemetry Gauges -->
+            <div class="lab-controls-panel">
+                <div class="panel-box">
+                    <h3 class="panel-title">// REAL-TIME JOINT ANGLE TELEMETRY</h3>
+                    
+                    <div class="joint-gauges-stack">
+                        <div class="joint-gauge-item">
+                            <div class="gauge-meta">
+                                <span class="j-name">BASE JOINT (θ₁)</span>
+                                <span class="j-val highlight-white" id="gauge-val-t1">45.0°</span>
+                            </div>
+                            <div class="gauge-bar-track">
+                                <div class="gauge-bar-fill fill-silver" id="gauge-bar-t1" style="width: 50%;"></div>
+                            </div>
+                            <div class="gauge-limits">
+                                <span>-180°</span>
+                                <span id="gauge-rad-t1">0.785 rad</span>
+                                <span>+180°</span>
+                            </div>
+                        </div>
+
+                        <div class="joint-gauge-item">
+                            <div class="gauge-meta">
+                                <span class="j-name">ELBOW JOINT (θ₂)</span>
+                                <span class="j-val highlight-silver" id="gauge-val-t2">-60.0°</span>
+                            </div>
+                            <div class="gauge-bar-track">
+                                <div class="gauge-bar-fill fill-silver" id="gauge-bar-t2" style="width: 35%;"></div>
+                            </div>
+                            <div class="gauge-limits">
+                                <span>-150°</span>
+                                <span id="gauge-rad-t2">-1.047 rad</span>
+                                <span>+150°</span>
+                            </div>
+                        </div>
+
+                        <div class="joint-gauge-item">
+                            <div class="gauge-meta">
+                                <span class="j-name">WRIST JOINT (θ₃)</span>
+                                <span class="j-val highlight-white" id="gauge-val-t3">15.0°</span>
+                            </div>
+                            <div class="gauge-bar-track">
+                                <div class="gauge-bar-fill fill-white" id="gauge-bar-t3" style="width: 55%;"></div>
+                            </div>
+                            <div class="gauge-limits">
+                                <span>-180°</span>
+                                <span id="gauge-rad-t3">0.262 rad</span>
+                                <span>+180°</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Target Manual Coordinates Input -->
+                <div class="panel-box">
+                    <h3 class="panel-title">// END-EFFECTOR TARGET COORDINATES</h3>
+                    <div class="coords-input-grid">
+                        <div class="coord-field">
+                            <label for="input-target-x">TARGET X (mm):</label>
+                            <input type="range" id="slider-target-x" min="-500" max="500" value="320" class="cyber-slider">
+                            <input type="number" id="input-target-x" value="320" min="-550" max="550" class="cyber-num-input">
+                        </div>
+                        <div class="coord-field">
+                            <label for="input-target-y">TARGET Y (mm):</label>
+                            <input type="range" id="slider-target-y" min="20" max="520" value="280" class="cyber-slider">
+                            <input type="number" id="input-target-y" value="280" min="0" max="550" class="cyber-num-input">
+                        </div>
+                    </div>
+
+                    <button type="button" class="cyber-btn cyber-btn-primary full-width" id="btn-verify-fastapi">
+                        <span class="btn-text">VERIFY VIA FASTAPI BACKEND ENGINE</span>
+                        <span class="btn-icon">⚡</span>
+                    </button>
+                </div>
+
+                <!-- FastAPI Response Telemetry Box -->
+                <div class="panel-box server-telemetry-box" id="server-telemetry-card">
+                    <div class="server-telemetry-header">
+                        <span class="server-tag">FASTAPI KINEMATICS ENGINE</span>
+                        <span class="server-code" id="server-ping-tag">POST /api/kinematics/solve</span>
+                    </div>
+                    <pre class="telemetry-json-preview" id="server-json-output">{
+  "status": "READY",
+  "endpoint": "POST /api/kinematics/solve",
+  "solver": "Analytical Screw-Theory 3-DOF Planar IK",
+  "verified_by": "FastAPI Engine // Rojas A"
+}</pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 05: TECHNICAL COMPETENCY MATRIX
+     ========================================================================== -->
+<section class="section-skills-layer" id="skills">
+    <div class="container">
+        
+        <div class="section-header">
+            <div class="section-tag-row">
+                <span class="section-tag">// 05. CORE CAPABILITY MATRIX</span>
+                <span class="section-badge-verified">BENCHMARKED COMPETENCIES</span>
+            </div>
+            <h2 class="section-title">ENGINEERING & <span class="text-gradient-mono">SYSTEM SKILLS</span></h2>
+            <p class="section-desc">
+                Quantified benchmarks across multi-agent orchestration, explainable machine learning, 
+                high-assurance MLOps pipelines, and robotic kinematics.
+            </p>
+        </div>
+
+        <div class="skills-grid">
+            {% for cat in skills %}
+            <div class="skill-category-card">
+                <div class="cat-header">
+                    <span class="cat-icon-bracket">[</span>
+                    <h3 class="cat-title">{{ cat.category }}</h3>
+                    <span class="cat-icon-bracket">]</span>
+                </div>
+
+                <div class="skills-list">
+                    {% for item in cat.skills %}
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">{{ item.name }}</span>
+                            <span class="skill-tag">{{ item.tag }}</span>
+                            <span class="skill-pct">{{ item.level }}%</span>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="--skill-pct: {{ item.level }}%;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 06: TRANSMISSION PROTOCOL, TERMINAL & LET'S TALK
+     ========================================================================== -->
+<section class="section-contact-layer" id="contact">
+    <div class="container">
+        
+        <div class="section-header">
+            <div class="section-tag-row">
+                <span class="section-tag">// 06. TRANSMISSION PROTOCOL</span>
+                <span class="section-badge-secure">DIRECT CHANNEL</span>
+            </div>
+            <h2 class="section-title">LET'S TALK & <span class="text-gradient-mono">MISSION TRANSMISSION</span></h2>
+            <p class="section-desc">
+                Connect directly for autonomous multi-agent deployments, document intelligence RAG systems, 
+                explainable AI frameworks, or production engineering collaboration.
+            </p>
+        </div>
+
+        <!-- Prominent 'Let's Talk' Direct Contact Action Banner -->
+        <div class="lets-talk-banner-card">
+            <div class="talk-banner-content">
+                <div class="talk-badge">DIRECT COMMUNICATION</div>
+                <h3 class="talk-title">HAVE A SYSTEM TO ARCHITECT OR DEPLOY?</h3>
+                <p class="talk-desc">
+                    Send an email directly to <span class="highlight-white">{{ bio.email }}</span>. Inquiries receive same-day technical review.
+                </p>
+            </div>
+            <div class="talk-banner-actions">
+                <a href="mailto:{{ bio.email }}" class="cyber-btn cyber-btn-primary talk-big-btn" id="banner-talk-btn">
+                    <span class="btn-text">LET'S TALK [{{ bio.email }}]</span>
+                    <span class="btn-arrow">✉</span>
+                </a>
+                <div class="talk-social-subgroup">
+                    <a href="https://github.com/rojasantino" target="_blank" rel="noopener" class="social-chip">
+                        <span>GH</span> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/rojas-a-a33bb5259" target="_blank" rel="noopener" class="social-chip">
+                        <span>IN</span> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="transmission-layout-grid">
+            <!-- Left: Interactive Cyber CLI Terminal -->
+            <div class="terminal-container-card">
+                <div class="terminal-titlebar">
+                    <div class="terminal-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <div class="terminal-title">ROJAS_AI_SHELL // RUNTIME_v3.0</div>
+                    <div class="terminal-session-id">PID: 5120</div>
+                </div>
+
+                <div class="terminal-body" id="terminal-screen" tabindex="0" role="region" aria-label="Interactive Robotics CLI Shell">
+                    <div class="terminal-line banner-line">ROJAS AUTONOMOUS SYSTEMS INTERACTIVE SHELL [v3.0-monochrome]</div>
+                    <div class="terminal-line banner-line">(c) Rojas A (Rojas Antino). All rights reserved.</div>
+                    <div class="terminal-line info-line">Type <span class="cmd-highlight">'help'</span> for command list, or <span class="cmd-highlight">'projects'</span> for all 5 repositories.</div>
+                    <div class="terminal-line"><br></div>
+                    
+                    <div id="terminal-history"></div>
+
+                    <div class="terminal-input-row">
+                        <span class="terminal-prompt">rojas@autonomous-core:~#</span>
+                        <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="type a command (help, projects, status, whoami, contact)...">
+                    </div>
+                </div>
+
+                <div class="terminal-quick-cmds">
+                    <span class="quick-cmd-label">EXECUTE:</span>
+                    <button type="button" class="quick-cmd-chip" data-cmd="help">help</button>
+                    <button type="button" class="quick-cmd-chip" data-cmd="projects">projects</button>
+                    <button type="button" class="quick-cmd-chip" data-cmd="status">status</button>
+                    <button type="button" class="quick-cmd-chip" data-cmd="whoami">whoami</button>
+                    <button type="button" class="quick-cmd-chip" data-cmd="contact">contact</button>
+                    <button type="button" class="quick-cmd-chip" data-cmd="clear">clear</button>
+                </div>
+            </div>
+
+            <!-- Right: Mission Briefing Submission Form -->
+            <div class="transmission-form-card">
+                <div class="form-header">
+                    <div class="form-badge">PACKET_TRANSMISSION</div>
+                    <h3 class="form-title">COMMISSION A PROJECT TRANSMISSION</h3>
+                    <p class="form-desc">Inquiries dispatch to FastAPI queue and notify <span class="highlight-white">{{ bio.email }}</span>.</p>
+                </div>
+
+                <form id="contact-transmission-form" class="cyber-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">OPERATIVE NAME <span class="req">*</span></label>
+                            <input type="text" id="contact-name" name="name" required placeholder="e.g. Dr. Jordan Vance" class="cyber-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">RETURN FREQUENCY (EMAIL) <span class="req">*</span></label>
+                            <input type="email" id="contact-email" name="email" required placeholder="name@organization.com" class="cyber-input">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-subject">SYSTEM CODE / SUBJECT <span class="req">*</span></label>
+                            <input type="text" id="contact-subject" name="subject" required placeholder="e.g. Multi-Agent AI Deployment" class="cyber-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-type">DEPLOYMENT CATEGORY</label>
+                            <select id="contact-type" name="mission_type" class="cyber-select">
+                                <option value="Multi-Agent AI Operations">Multi-Agent AI Operations Platform</option>
+                                <option value="Financial Document RAG">Financial Document RAG & Embeddings</option>
+                                <option value="Bank Document Classifier">Bank Document AI & KYC Classification</option>
+                                <option value="Explainable AI Systems">Explainable AI (XAI) & Compliance</option>
+                                <option value="Production MLOps Pipelines">End-to-End MLOps Infrastructure</option>
+                                <option value="Robotics & Kinematics">Robotics & Real-Time Kinematics</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message">MISSION SPECIFICATION / TRANSMISSION BODY <span class="req">*</span></label>
+                        <textarea id="contact-message" name="message" rows="5" required placeholder="Detail the operational requirements, data sources, agent hierarchy, or deployment objectives..." class="cyber-textarea"></textarea>
+                    </div>
+
+                    <button type="submit" class="cyber-btn cyber-btn-primary full-width" id="btn-submit-transmission">
+                        <span class="btn-text">TRANSMIT ENCRYPTED PACKET</span>
+                        <span class="btn-icon">📡</span>
+                    </button>
+
+                    <div class="transmission-ack" id="transmission-ack" aria-live="assertive"></div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

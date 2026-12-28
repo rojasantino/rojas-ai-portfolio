@@ -1,0 +1,229 @@
+/* ==========================================================================
+   ROJAS A // INTERACTIVE CYBER CLI TERMINAL STYLING
+   Monochrome Black, Gray, and Silver Terminal Styling
+   ========================================================================== */
+
+.terminal-container-card {
+    background: #050608;
+    border: 1px solid var(--border-metallic);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 255, 255, 0.05);
+}
+
+.terminal-titlebar {
+    background: #0c0e12;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.terminal-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--silver-mid);
+    letter-spacing: 0.5px;
+}
+
+.terminal-session-id {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #ffffff;
+}
+
+.terminal-body {
+    padding: 1.25rem;
+    height: 380px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--silver-light);
+    background: radial-gradient(circle at 50% 50%, #08090d 0%, #030406 100%);
+    position: relative;
+    outline: none;
+}
+
+/* CRT Screen Scanline subtle effect inside Terminal */
+.terminal-body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 3px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.terminal-line {
+    margin-bottom: 0.35rem;
+    word-break: break-all;
+    position: relative;
+    z-index: 3;
+}
+
+.banner-line {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.info-line {
+    color: var(--silver-mid);
+}
+
+.cmd-highlight {
+    color: #ffffff;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0 4px;
+    border-radius: 2px;
+}
+
+.term-cmd-echo {
+    color: #ffffff;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.term-output-success {
+    color: #00ff9d;
+}
+
+.term-output-info {
+    color: #d1d5db;
+}
+
+.term-output-warn {
+    color: #ffaa00;
+}
+
+.term-output-error {
+    color: #ff5f56;
+}
+
+.terminal-table {
+    width: 100%;
+    margin: 0.5rem 0;
+    border-collapse: collapse;
+}
+
+.terminal-table th {
+    text-align: left;
+    color: #ffffff;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.72rem;
+}
+
+.terminal-table td {
+    padding: 0.25rem 0.5rem;
+    color: var(--silver-light);
+    font-size: 0.72rem;
+}
+
+.terminal-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    position: relative;
+    z-index: 3;
+}
+
+.terminal-prompt {
+    color: #00ff9d;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.terminal-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    width: 100%;
+    caret-color: #ffffff;
+}
+
+.terminal-quick-cmds {
+    background: #07080b;
+    padding: 0.6rem 1rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.quick-cmd-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--silver-dim);
+}
+
+.quick-cmd-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--silver-bright);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.quick-cmd-chip:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Custom Scrollbars */
+.terminal-body::-webkit-scrollbar,
+.telemetry-json-preview::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track,
+.telemetry-json-preview::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.terminal-body::-webkit-scrollbar-thumb,
+.telemetry-json-preview::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--border-metallic);
+    border-radius: 3px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover,
+.telemetry-json-preview::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+}

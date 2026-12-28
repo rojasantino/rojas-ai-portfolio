@@ -1,0 +1,157 @@
+{% macro circuit_mark() -%}
+<svg viewBox="0 0 120 120" class="circuit-mark" aria-hidden="true">
+  <circle cx="60" cy="60" r="44" />
+  <circle cx="60" cy="60" r="29" />
+  <path d="M60 4v20M60 96v20M4 60h20M96 60h20M20 20l15 15M85 85l15 15M100 20 85 35M35 85l-15 15" />
+  <circle class="core" cx="60" cy="60" r="7" />
+</svg>
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rojas A — Building Intelligent Systems</title>
+    <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
+    <link rel="stylesheet" href="/static/css/portfolio.css" />
+  </head>
+  <body>
+    <main>
+      <div class="cursor" id="cursor"></div>
+      <div class="noise"></div>
+
+      <nav class="nav">
+        <a href="#top" class="logo" aria-label="RA home"><span>R</span><span>A</span></a>
+        <div class="nav-links">
+          <a href="#work">Selected work</a>
+          <a href="#about">Profile</a>
+        </div>
+        <a href="mailto:rojasantino7@gmail.com" class="nav-cta">Let’s talk <span aria-hidden="true" class="arrow diagonal">→</span></a>
+      </nav>
+
+      <div class="hero-scroll">
+        <section class="hero" id="top">
+          <div class="hero-grid"></div>
+          <div class="eyebrow reveal"><span class="status-dot"></span> AI / ML ENGINEER · AVAILABLE 2025</div>
+          <div class="hero-copy">
+            <p class="hello reveal delay-1">Hi, I’m Rojas. Smile—you’re here.</p>
+            <h1 class="reveal delay-2">
+              <span>BUILDING</span>
+              <span class="outline">INTELLIGENT</span>
+              <span>SYSTEMS.</span>
+            </h1>
+            <p class="intro reveal delay-3">I engineer autonomous AI products that think clearly, explain their choices, and deliver measurable outcomes.</p>
+          </div>
+
+          <div class="portrait-stage reveal delay-2">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="portrait-frame">
+              <img src="/static/images/rojas-portrait.png" alt="Rojas A in black formalwear" />
+              <div class="scanline"></div>
+            </div>
+            <div class="hud hud-top">SUBJECT / RA–01</div>
+            <div class="hud hud-bottom">HUMAN × MACHINE</div>
+            <div class="portrait-greeting"><span>HI!</span> GOOD TO SEE YOU.</div>
+            {{ circuit_mark() }}
+          </div>
+          <a href="#work" class="scroll-cue">
+            <span>Scroll to initiate</span>
+            <i></i>
+          </a>
+
+          <div class="page-door left-door"><span>RA</span></div>
+          <div class="page-door right-door"><span>INTELLIGENCE</span></div>
+          <div class="crack-line"></div>
+        </section>
+      </div>
+
+      <section class="work" id="work">
+        <div class="section-label light"><span>01</span> SELECTED SYSTEMS / 2024—25</div>
+        <div class="work-head">
+          <h2>HEAVYWEIGHT<br /><span>PROJECTS</span></h2>
+          <div class="project-controls">
+            <button type="button" data-dir="-1" aria-label="Previous project">←</button>
+            <span id="project-count">01 / 06</span>
+            <button type="button" data-dir="1" aria-label="Next project">→</button>
+          </div>
+        </div>
+
+        <div class="project-deck" id="project-deck">
+          {% for p in [
+            {'id': '01', 'title': 'ShopPilot', 'type': 'Multi-Agent AI · Customer Operations',
+             'description': 'An autonomous customer operations platform where specialized AI agents coordinate support, decisions, and action.',
+             'tags': ['Python', 'Multi-Agent', 'Automation'],
+             'repo': 'https://github.com/rojasantino/ShopPilot-Multi-Agent-AI-Customer-Operations-Platform.git'},
+            {'id': '02', 'title': 'Financial RAG', 'type': 'Retrieval-Augmented Intelligence',
+             'description': 'A focused RAG system that turns dense financial documents into grounded, searchable intelligence.',
+             'tags': ['Python', 'RAG', 'LLM'],
+             'repo': 'https://github.com/rojasantino/financial-document-rag.git'},
+            {'id': '03', 'title': 'Bank Document Classifier', 'type': 'Document AI · Classification',
+             'description': 'A production-minded pipeline for identifying and routing complex banking documents with confidence.',
+             'tags': ['Python', 'NLP', 'MIT'],
+             'repo': 'https://github.com/rojasantino/bank_document_classifier.git'},
+            {'id': '04', 'title': 'Explainable AI', 'type': 'Transparent Machine Learning',
+             'description': 'Making model behavior legible through interpretable outputs, visual evidence, and decision tracing.',
+             'tags': ['Python', 'XAI', 'ML'],
+             'repo': 'https://github.com/rojasantino/explainable_ai.git'},
+            {'id': '05', 'title': 'End-to-End ML', 'type': 'Production ML Systems',
+             'description': 'A complete machine learning workflow from raw data and experimentation to dependable delivery.',
+             'tags': ['Python', 'MLOps', 'Pipeline'],
+             'repo': 'https://github.com/rojasantino/end2end-ml.git'},
+            {'id': '06', 'title': 'AI Chat Widget', 'type': 'Multi-Tenant SaaS · Conversational AI',
+             'description': 'An embeddable AI chat assistant for business websites, with an admin dashboard for bots, conversations, visitors, and webhooks.',
+             'tags': ['FastAPI', 'Angular', 'PostgreSQL'],
+             'repo': 'https://github.com/rojasantino/conv_bot_ai'}
+          ] %}
+          <article class="project-card {{ 'offset-0' if loop.first else ('offset-1' if loop.index == 2 else ('offset-4' if loop.last else 'offset-2')) }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
+            <div class="card-top">
+              <span class="project-number">SYS–{{ p.id }}</span>
+              <span class="project-type">{{ p.type }}</span>
+              {{ circuit_mark() }}
+            </div>
+            <div class="card-copy">
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.description }}</p>
+            </div>
+            <div class="card-bottom">
+              <div class="tags">{% for tag in p.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+              <a href="{{ p.repo }}" target="_blank" rel="noreferrer" tabindex="{{ '0' if loop.first else '-1' }}">View repository <span aria-hidden="true" class="arrow diagonal">→</span></a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="manifesto" id="about">
+        <div class="section-label"><span>02</span> OPERATING PRINCIPLE</div>
+        <div class="manifesto-content">
+          <p class="kicker">NOT JUST MODELS.</p>
+          <h2>Machines that <em>reason.</em><br />Products that <em>perform.</em></h2>
+          <div class="manifesto-foot">
+            <p>My work sits at the intersection of applied AI, machine learning, and thoughtful product engineering—turning complex systems into clear experiences.</p>
+            <div class="specs">
+              <span>LANGUAGE <b>PYTHON</b></span>
+              <span>FOCUS <b>AGENTIC AI</b></span>
+              <span>MODE <b>BUILD / SHIP</b></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact">
+        <div class="footer-orbit">{{ circuit_mark() }}</div>
+        <p>HAVE A SYSTEM IN MIND?</p>
+        <h2>LET’S BUILD<br /><span>WHAT’S NEXT.</span></h2>
+        <div class="footer-links">
+          <a href="mailto:rojasantino7@gmail.com">Email <span aria-hidden="true" class="arrow diagonal">→</span></a>
+          <a href="https://github.com/rojasantino" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true" class="arrow diagonal">→</span></a>
+          <a href="https://www.linkedin.com/in/rojas-a-a33bb5259" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true" class="arrow diagonal">→</span></a>
+        </div>
+        <div class="footer-bottom"><span>RA © 2025</span><span>ENGINEERED WITH INTENT</span><a href="#top">BACK TO TOP ↑</a></div>
+      </footer>
+    </main>
+
+    <script src="/static/js/portfolio.js"></script>
+  </body>
+</html>
