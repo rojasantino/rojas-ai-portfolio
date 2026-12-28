@@ -6,36 +6,54 @@
   <circle class="core" cx="60" cy="60" r="7" />
 </svg>
 {%- endmacro %}
+{%- set signal_routes = [
+  'M12 96H75L112 46H196L235 96H338 M75 96L112 146H196L235 96 M155 46V20H276',
+  'M12 108H78V38H177V168H253V82H338 M78 108H129V134H223V62H290 M177 38H253V82',
+  'M12 96H112L167 41H328 M112 96H328 M112 96L167 151H328 M211 41V151',
+  'M12 96H65L99 59L134 96L174 24L210 166L249 75L273 96H338 M65 96V144H120 M249 75V32H300',
+  'M12 144H81V115H144V86H208V57H271V28H338 M81 115V51H144 M208 86V144H295',
+  'M12 96H90L120 66H230L260 96H338 M120 66V30H200 M90 96L120 126H230L260 96 M200 126V166H300',
+] %}
+{%- macro project_signal(index, extra='') -%}
+<svg aria-hidden="true" viewBox="0 0 350 192" fill="none" class="project-signal {{ extra }}">
+  <path d="{{ signal_routes[index % signal_routes|length] }}" stroke="currentColor" stroke-width="1" opacity=".35" />
+  <path class="signal-packet" d="{{ signal_routes[index % signal_routes|length] }}" pathLength="100" stroke="white" stroke-width="1.5" stroke-dasharray="5 95" />
+</svg>
+{%- endmacro %}
+{%- set total = projects|length %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rojas A — Building Intelligent Systems</title>
+    <title>Rojas A | AI Engineer</title>
+    <meta name="description" content="Rojas A, AI engineer. Building autonomous AI products that think clearly, explain their choices, and deliver measurable outcomes." />
     <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
     <link rel="stylesheet" href="/static/css/portfolio.css" />
   </head>
   <body>
-    <main>
-      <div class="cursor" id="cursor"></div>
-      <div class="noise"></div>
+    <div class="noise" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#top" class="logo" aria-label="RA home"><span>R</span><span>A</span></a>
+      <div class="nav-links">
+        <a href="#work">Selected work</a>
+        <a href="#about" class="nav-profile">Profile</a>
+      </div>
+      <a href="mailto:rojasantino7@gmail.com" class="nav-cta">Let’s talk <span aria-hidden="true" class="arrow diagonal">→</span></a>
+    </nav>
 
-      <nav class="nav">
-        <a href="#top" class="logo" aria-label="RA home"><span>R</span><span>A</span></a>
-        <div class="nav-links">
-          <a href="#work">Selected work</a>
-          <a href="#about">Profile</a>
-        </div>
-        <a href="mailto:rojasantino7@gmail.com" class="nav-cta">Let’s talk <span aria-hidden="true" class="arrow diagonal">→</span></a>
-      </nav>
+    <!-- ===================== HOME ===================== -->
+    <main id="home">
+      <div class="cursor" id="cursor" aria-hidden="true"></div>
+      <div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>
 
-      <div class="hero-scroll">
+      <div class="hero-scroll" id="hero-scroll">
         <section class="hero" id="top">
           <div class="hero-grid"></div>
-          <div class="eyebrow reveal"><span class="status-dot"></span> AI / ML ENGINEER · AVAILABLE 2026</div>
+          <div class="eyebrow reveal"><span class="status-dot"></span> AI ENGINEER · AVAILABLE 2026</div>
           <div class="hero-copy">
             <p class="hello reveal delay-1">Hi, I’m Rojas. Smile—you’re here.</p>
-            <h1 class="reveal delay-2">
+            <h1 class="reveal delay-2" data-route-title tabindex="-1">
               <span>BUILDING</span>
               <span class="outline">INTELLIGENT</span>
               <span>SYSTEMS.</span>
@@ -47,8 +65,9 @@
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="portrait-frame">
-              <img src="/static/images/rojas-portrait.png" alt="Rojas A in black formalwear" />
-              <div class="scanline"></div>
+              <img src="/static/images/rojas-portrait.png" alt="Rojas A in black formalwear" id="portrait" />
+              <div class="portrait-fallback" role="img" aria-label="Rojas A monogram" hidden>RA</div>
+              <div class="scanline" aria-hidden="true"></div>
             </div>
             <div class="hud hud-top">SUBJECT / RA–01</div>
             <div class="hud hud-bottom">HUMAN × MACHINE</div>
@@ -60,51 +79,29 @@
             <i></i>
           </a>
 
-          <div class="page-door left-door"><span>RA</span></div>
-          <div class="page-door right-door"><span>INTELLIGENCE</span></div>
-          <div class="crack-line"></div>
+          <div class="page-door left-door" aria-hidden="true"><span>RA</span></div>
+          <div class="page-door right-door" aria-hidden="true"><span>INTELLIGENCE</span></div>
+          <div class="crack-line" aria-hidden="true"></div>
+          <div class="lock-badge" aria-hidden="true">RA / LOCK</div>
         </section>
       </div>
 
-      <section class="work" id="work">
-        <div class="section-label light"><span>01</span> SELECTED SYSTEMS / 2024—25</div>
+      <section class="work" id="work" aria-label="Selected systems" tabindex="-1">
+        <div class="section-label light"><span>01</span> SELECTED SYSTEMS / 2024—26</div>
         <div class="work-head">
           <h2>HEAVYWEIGHT<br /><span>PROJECTS</span></h2>
           <div class="project-controls">
             <button type="button" data-dir="-1" aria-label="Previous project">←</button>
-            <span id="project-count">01 / 06</span>
+            <span role="status" id="project-count">01 / {{ '%02d' % total }}<span class="sr-only"> — {{ projects[0].title }}</span></span>
             <button type="button" data-dir="1" aria-label="Next project">→</button>
           </div>
         </div>
 
         <div class="project-deck" id="project-deck">
-          {% for p in [
-            {'id': '01', 'title': 'ShopPilot', 'type': 'Multi-Agent AI · Customer Operations',
-             'description': 'An autonomous customer operations platform where specialized AI agents coordinate support, decisions, and action.',
-             'tags': ['Python', 'Multi-Agent', 'Automation'],
-             'repo': 'https://github.com/rojasantino/ShopPilot-Multi-Agent-AI-Customer-Operations-Platform.git'},
-            {'id': '02', 'title': 'Financial RAG', 'type': 'Retrieval-Augmented Intelligence',
-             'description': 'A focused RAG system that turns dense financial documents into grounded, searchable intelligence.',
-             'tags': ['Python', 'RAG', 'LLM'],
-             'repo': 'https://github.com/rojasantino/financial-document-rag.git'},
-            {'id': '03', 'title': 'Bank Document Classifier', 'type': 'Document AI · Classification',
-             'description': 'A production-minded pipeline for identifying and routing complex banking documents with confidence.',
-             'tags': ['Python', 'NLP', 'MIT'],
-             'repo': 'https://github.com/rojasantino/bank_document_classifier.git'},
-            {'id': '04', 'title': 'Explainable AI', 'type': 'Transparent Machine Learning',
-             'description': 'Making model behavior legible through interpretable outputs, visual evidence, and decision tracing.',
-             'tags': ['Python', 'XAI', 'ML'],
-             'repo': 'https://github.com/rojasantino/explainable_ai.git'},
-            {'id': '05', 'title': 'End-to-End ML', 'type': 'Production ML Systems',
-             'description': 'A complete machine learning workflow from raw data and experimentation to dependable delivery.',
-             'tags': ['Python', 'MLOps', 'Pipeline'],
-             'repo': 'https://github.com/rojasantino/end2end-ml.git'},
-            {'id': '06', 'title': 'AI Chat Widget', 'type': 'Multi-Tenant SaaS · Conversational AI',
-             'description': 'An embeddable AI chat assistant for business websites, with an admin dashboard for bots, conversations, visitors, and webhooks.',
-             'tags': ['FastAPI', 'Angular', 'PostgreSQL'],
-             'repo': 'https://github.com/rojasantino/conv_bot_ai'}
-          ] %}
-          <article class="project-card {{ 'offset-0' if loop.first else ('offset-1' if loop.index == 2 else ('offset-4' if loop.last else 'offset-2')) }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
+          {% for p in projects %}
+          <article class="project-card {{ 'offset-0' if loop.first else ('offset-1' if loop.index == 2 else ('offset-4' if loop.last else 'offset-2')) }}" data-title="{{ p.title }}" {% if not loop.first %}inert{% endif %}>
+            <div aria-hidden="true" class="project-sheen"></div>
+            {{ project_signal(loop.index0) }}
             <div class="card-top">
               <span class="project-number">SYS–{{ p.id }}</span>
               <span class="project-type">{{ p.type }}</span>
@@ -116,14 +113,29 @@
             </div>
             <div class="card-bottom">
               <div class="tags">{% for tag in p.tags %}<span>{{ tag }}</span>{% endfor %}</div>
-              <a href="{{ p.repo }}" target="_blank" rel="noreferrer" tabindex="{{ '0' if loop.first else '-1' }}">View repository <span aria-hidden="true" class="arrow diagonal">→</span></a>
+              <div class="card-links">
+                <a href="#/projects/{{ p.slug }}">Project brief <span aria-hidden="true" class="arrow">→</span></a>
+                {% if p.private %}
+                <span class="private-repo" title="This repository is private on GitHub">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+                  Private repository
+                </span>
+                {% else %}
+                <a href="{{ p.repo }}" target="_blank" rel="noreferrer">Repository <span aria-hidden="true" class="arrow diagonal">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+                {% endif %}
+              </div>
             </div>
           </article>
           {% endfor %}
         </div>
+        <div class="deck-pager" aria-label="Choose a project" role="group">
+          {% for p in projects %}
+          <button type="button" data-index="{{ loop.index0 }}" aria-label="{{ p.id }}: {{ p.title }}" {% if loop.first %}aria-current="true"{% endif %}>{{ p.id }}</button>
+          {% endfor %}
+        </div>
       </section>
 
-      <section class="manifesto" id="about">
+      <section class="manifesto" id="about" tabindex="-1">
         <div class="section-label"><span>02</span> OPERATING PRINCIPLE</div>
         <div class="manifesto-content">
           <p class="kicker">NOT JUST MODELS.</p>
@@ -139,7 +151,7 @@
         </div>
       </section>
 
-      <footer id="contact">
+      <footer id="contact" tabindex="-1">
         <div class="footer-orbit">{{ circuit_mark() }}</div>
         <p>HAVE A SYSTEM IN MIND?</p>
         <h2>LET’S BUILD<br /><span>WHAT’S NEXT.</span></h2>
@@ -150,6 +162,64 @@
         </div>
         <div class="footer-bottom"><span>RA © {{ current_year }}</span><span>ENGINEERED WITH INTENT</span><a href="#top">BACK TO TOP ↑</a></div>
       </footer>
+    </main>
+
+    <!-- ===================== PROJECT BRIEF PAGES (#/projects/<slug>) ===================== -->
+    <main id="route-view" class="route-main" hidden>
+      {% for p in projects %}
+      {% set next = projects[loop.index % total] %}
+      <article class="brief" data-route="#/projects/{{ p.slug }}" data-title="{{ p.title }}" hidden>
+        <a href="#work" class="line-link">← Selected work</a>
+        <header class="panel brief-head">
+          <div aria-hidden="true" class="hero-grid"></div>
+          {{ project_signal(loop.index0, 'brief-signal') }}
+          <div>
+            <p class="ui-label">System {{ p.id }} / {{ p.type }}</p>
+            <h1 data-route-title tabindex="-1" class="page-heading">{{ p.title }}</h1>
+            <p class="brief-desc">{{ p.description }}</p>
+            <ul aria-label="Project tags" class="brief-tags">
+              {% for tag in p.tags %}<li>{{ tag }}</li>{% endfor %}
+            </ul>
+          </div>
+        </header>
+        <div class="brief-grid">
+          <section class="panel brief-panel">
+            <h2 class="ui-label">Design question</h2>
+            <p class="brief-question">{{ p.question }}</p>
+            {% if p.private %}
+            <p class="brief-private">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+              This repository is private. Code is available on request.
+            </p>
+            <a href="mailto:rojasantino7@gmail.com?subject={{ ('Access request: ' ~ p.title)|urlencode }}" class="line-link">Request access <span aria-hidden="true" class="arrow diagonal">→</span></a>
+            {% else %}
+            <a href="{{ p.repo }}" target="_blank" rel="noreferrer" class="line-link">View repository <span aria-hidden="true" class="arrow diagonal">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+            {% endif %}
+          </section>
+          <section class="panel brief-panel">
+            <h2 class="ui-label">Conceptual workflow</h2>
+            <ol class="brief-flow">
+              {% for step in p.flow %}<li><span aria-hidden="true">0{{ loop.index }}</span>{{ step }}</li>{% endfor %}
+            </ol>
+          </section>
+        </div>
+        <a href="#/projects/{{ next.slug }}" class="brief-next">
+          <div><p class="ui-label">Next system / {{ next.id }}</p><p class="brief-next-title">{{ next.title }}</p></div>
+          <span aria-hidden="true">→</span>
+        </a>
+      </article>
+      {% endfor %}
+
+      <div class="brief" data-route="404" hidden>
+        <p class="ui-label">RA / Signal lost</p>
+        <h1 data-route-title tabindex="-1" class="page-heading">Page not found.</h1>
+        <a href="#work" class="line-link">← Selected work</a>
+      </div>
+
+      <div class="route-foot">
+        <a href="#top" class="line-link">RA / Home</a>
+        <a href="mailto:rojasantino7@gmail.com" class="line-link">Get in touch <span aria-hidden="true" class="arrow diagonal">→</span></a>
+      </div>
     </main>
 
     <script src="/static/js/portfolio.js"></script>

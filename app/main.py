@@ -102,7 +102,7 @@ async def get_projects(category: Optional[str] = None):
     """
     if category:
         cat_lower = category.lower()
-        filtered = [p for p in PROJECTS_DATA if cat_lower in p["category_label"].lower()]
+        filtered = [p for p in PROJECTS_DATA if cat_lower in p["type"].lower()]
         return {"total": len(filtered), "projects": filtered}
     return {"total": len(PROJECTS_DATA), "projects": PROJECTS_DATA}
 
@@ -112,7 +112,7 @@ async def get_project_by_slug(slug: str):
     Returns deep specifications and telemetry for a specific robotics project.
     """
     for project in PROJECTS_DATA:
-        if project["id"] == slug or project["sys_id"].lower() == slug.lower():
+        if slug.lower() in (project["slug"], project["id"], f"sys-{project['id']}"):
             return project
     raise HTTPException(status_code=404, detail=f"Robotics project '{slug}' not found in registry.")
 
