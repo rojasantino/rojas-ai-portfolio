@@ -48,6 +48,14 @@ PORT=9000 python run.py
 
 The server reloads automatically when you edit a file.
 
+## Deploy to Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rojasantino/rojas-ai-portfolio)
+
+The repo includes a `render.yaml` Blueprint, so Render picks up the settings automatically: a free Python web service that installs `requirements.txt` and starts with `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Every push to `main` redeploys the site.
+
+On the free plan the site goes to sleep after about 15 minutes without visitors, and the next visit takes up to a minute to wake it.
+
 ## Project structure
 
 ```
@@ -63,7 +71,8 @@ static/
   js/portfolio.js     Cursor, scroll doors and project deck
   images/             Portrait (transparent PNG) and favicon
 legacy/           The previous robotics-themed version of the site, kept for reference
-run.py            Starts the server
+run.py            Starts the server locally
+render.yaml       Render deployment settings
 ```
 
 ## Adding or editing a project
