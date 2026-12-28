@@ -151,6 +151,7 @@ footer h2 span { color: transparent; -webkit-text-stroke: 1px #777; }
   .hero h1 .outline { transform: none; }
   .intro { margin-top: 25px; width: 92%; }
   .portrait-stage { width: 78vw; height: 52%; right: -13vw; opacity: .7; }
+  .hud-bottom { bottom: 20%; }
   .manifesto-foot { grid-template-columns: 1fr; gap: 35px; }
   .work-head { align-items: flex-start; flex-direction: column; gap: 35px; }
   .project-deck { height: 520px; }

@@ -3,7 +3,7 @@ from typing import List, Dict, Any
 BIO_DATA: Dict[str, Any] = {
     "name": "Rojas A",
     "full_name": "Rojas Antino",
-    "tagline": "AI / ML ENGINEER · AVAILABLE 2025",
+    "tagline": "AI / ML ENGINEER · AVAILABLE 2026",
     "greeting": "HI, I’M ROJAS. SMILE—YOU’RE HERE.",
     "headline_solid_1": "BUILDING",
     "headline_outline": "INTELLIGENT",
@@ -100,7 +100,7 @@ FOOTER_DATA: Dict[str, Any] = {
         {"label": "GITHUB", "url": "https://github.com/rojasantino", "target": "_blank"},
         {"label": "LINKEDIN", "url": "https://www.linkedin.com/in/rojas-a-a33bb5259", "target": "_blank"}
     ],
-    "copyright": "RA © 2025",
+    "copyright": "RA © 2026",
     "intent": "ENGINEERED WITH INTENT",
     "back_to_top": "BACK TO TOP ↑"
 }
